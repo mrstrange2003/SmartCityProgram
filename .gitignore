@@ -1,0 +1,46 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.venv
+.env
+.tox
+.coverage
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# --- Databases ---
+shems.db
+*.sqlite3
+
+# --- Logs ---
+logs/
+*.log
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Antigravity (Private Agent Context) ---
+.gemini/
+.antigravity/
+.claude/
+brain/
+implementation_plan.md
+task.md
+walkthrough.md
+scripts/init_lite_db.py
+scripts/seed_demo_data.py
+frontend/app.js.old

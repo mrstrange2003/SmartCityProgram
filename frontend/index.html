@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHEMS | Smart City Energy Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-mode">
+    <div id="login-screen" class="screen">
+        <div class="glass-card login-card">
+            <h1>SHEMS</h1>
+            <p>Smart Home Energy Management System</p>
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email" value="demo@example.com">
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password" value="password123">
+            </div>
+            <button id="login-btn" class="primary-btn">Login to Dashboard</button>
+            <p class="hint">Use demo@example.com / password123</p>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen hidden">
+        <aside class="sidebar glass">
+            <div class="logo">SHEMS</div>
+            <nav>
+                <a href="#" class="active"><i class="icon">📊</i> Overview</a>
+                <a href="#"><i class="icon">🔌</i> Devices</a>
+                <a href="#"><i class="icon">💸</i> Billing</a>
+                <a href="#"><i class="icon">🌱</i> Sustainability</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">👤</div>
+                <div class="user-info">
+                    <span id="user-display">Homeowner</span>
+                    <button id="logout-btn">Logout</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <header>
+                <h2>Energy Overview</h2>
+                <div class="system-status">
+                    <span class="pulse"></span> System Healthy
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Today's Usage</h3>
+                    <div class="value"><span id="today-usage">--</span> <small>kWh</small></div>
+                    <div class="trend up">▲ 12% vs yesterday</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Current Cost</h3>
+                    <div class="value">₹ <span id="current-cost">--</span></div>
+                    <div class="trend down">▼ 5% avg</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Carbon Score</h3>
+                    <div class="value"><span id="carbon-score">84</span> <small>/100</small></div>
+                    <div class="trend">Grade: A</div>
+                </div>
+            </div>
+
+            <div class="main-grid">
+                <div class="chart-container glass">
+                    <div class="chart-header">
+                        <h3>Consumption Trend (7 Days)</h3>
+                        <div class="chart-actions">
+                            <button class="active">Week</button>
+                            <button>Month</button>
+                        </div>
+                    </div>
+                    <canvas id="energyChart"></canvas>
+                </div>
+
+                <div class="ai-recommendations glass">
+                    <h3>AI Smart Suggestions</h3>
+                    <div id="ai-list" class="ai-list">
+                        <div class="loading-spinner">Analyzing your patterns...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="devices-section glass">
+                <h3>Connected Devices</h3>
+                <div id="devices-grid" class="devices-grid">
+                    <!-- Devices will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
